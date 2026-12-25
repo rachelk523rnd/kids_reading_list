@@ -2,7 +2,7 @@
 
 6~7세·초등 권장도서 400권을 교보문고·예스24에서 책 제목으로 바로 검색할 수 있는 정적 바로가기 페이지입니다.
 
-- 주소: https://rachelk523rnd.github.io/kids-reading-list/
+- 주소: https://rachel-creater.github.io/kids_reading_list/
 - 구성: `index.html` 단일 파일 (외부 스크립트·폰트·이미지 없음)
 - 책 카드: `#b01` ~ `#b400` (연령 4구간 × 100권)
 - 각 카드에 교보문고 검색 링크(`search.kyobobook.co.kr`)와 예스24 검색 링크(`yes24.com`)가 책 제목으로 연결됩니다.
