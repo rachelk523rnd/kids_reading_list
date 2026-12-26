@@ -4,38 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1B4D3E" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1918" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&amp;display=swap">
 <meta name="description" content="6~7세·초등 권장도서 400권을 교보문고·예스24에서 제목으로 바로 찾아보는 페이지">
-<title>책장 채우기 · 교보·예스24 바로가기</title>
+<title>우리 아이 독서노트 · 교보·예스24 바로가기</title>
 <style>
   :root {
-    --ground: #F6F7F9;
+    /* Claude editorial — Warm Paper + Terracotta */
+    --ground: #FAF9F5;
     --card: #FFFFFF;
-    --fill: #F1F3F5;
-    --text: #111214;
-    --quiet: #646A73;
-    --faint: #9AA0A8;
-    --key: #1B4D3E;
+    --fill: #F0EEE6;
+    --fill-soft: #F3F0E8;
+    --text: #141413;
+    --quiet: #6E6C66;
+    --faint: #7D7970;
+    --key: #C6613F;
+    --key-deep: #B4522F;
+    --key-hover: #A34727;
     --on-key: #FFFFFF;
-    --accent-soft: #E8F1EE;
-    --accent-text: #1B4D3E;
-    --border-subtle: rgba(17, 18, 20, 0.08);
-    --shadow: 0 1px 2px rgba(17, 18, 20, 0.05);
+    --accent-soft: #F8EDE7;
+    --accent-text: #9A4527;
+    --accent-line: #EBCDBD;
+    --done-bg: #FBF4EF;
+    --border: #E8E3D8;
+    --border-strong: #E3DDD0;
+    --border-subtle: #E8E3D8;
+    --shadow: 0 1px 2px rgba(20, 20, 19, 0.04);
+    --serif: "Noto Serif KR", "Nanum Myeongjo", Batang, "AppleMyungjo", Hahmlet, "Noto Serif CJK KR", Georgia, serif;
+    --sans: Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --ground: #101114;
-      --card: #1B1D22;
-      --fill: rgba(255, 255, 255, 0.08);
-      --text: #F4F5F7;
-      --quiet: #B0B5BF;
-      --faint: #7E8490;
-      --key: #6CC4A1;
-      --on-key: #0E1F19;
-      --accent-soft: rgba(108, 196, 161, 0.16);
-      --accent-text: #8AD7B8;
-      --border-subtle: rgba(255, 255, 255, 0.10);
+      --ground: #1A1918;
+      --card: #242320;
+      --fill: #2D2B27;
+      --fill-soft: #2D2B27;
+      --text: #F4F1EA;
+      --quiet: #A9A49A;
+      --faint: #969086;
+      --key: #D97757;
+      --key-deep: #D97757;
+      --key-hover: #E28A6C;
+      --on-key: #1A1918;
+      --accent-soft: #382A24;
+      --accent-text: #E8A183;
+      --accent-line: #4A352D;
+      --done-bg: #2A2320;
+      --border: #36342F;
+      --border-strong: #3D3A34;
+      --border-subtle: #36342F;
       --shadow: none;
     }
   }
@@ -51,7 +71,9 @@
     padding: 0;
     background: var(--ground);
     color: var(--text);
-    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     word-break: keep-all;
     overflow-wrap: break-word;
     -webkit-tap-highlight-color: transparent;
@@ -81,6 +103,7 @@
   }
   .hero {
     background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 20px;
     padding: 22px 20px 20px;
     display: flex;
@@ -90,10 +113,12 @@
   }
   .hero-title {
     margin: 0;
-    font-size: 24px;
-    font-weight: 800;
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.25;
+    line-height: 1.3;
+    color: var(--text);
   }
   .hero-sub {
     margin: 0;
@@ -110,6 +135,7 @@
     font-weight: 600;
     line-height: 1.45;
     padding: 8px 12px;
+    border: 1px solid var(--accent-line);
     border-radius: 12px;
   }
   .controls {
@@ -127,21 +153,22 @@
     min-height: 46px;
     appearance: none;
     -webkit-appearance: none;
-    border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--fill-soft);
     color: var(--text);
     font-family: inherit;
     font-size: 15px;
     padding: 0 14px;
     outline: none;
-    transition: border-color 140ms ease-out;
+    transition: border-color 140ms ease-out, background 140ms ease-out;
   }
   .search-input::placeholder {
     color: var(--faint);
   }
   .search-input:focus {
     border-color: var(--key);
+    background: var(--card);
   }
   .chip-row {
     display: flex;
@@ -156,7 +183,7 @@
   }
   .chip {
     appearance: none;
-    border: none;
+    border: 1px solid var(--border);
     background: var(--card);
     color: var(--text);
     font-family: inherit;
@@ -168,23 +195,28 @@
     white-space: nowrap;
     cursor: pointer;
     flex-shrink: 0;
-    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+    box-shadow: var(--shadow);
+    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
   }
   .chip:active {
     transform: scale(0.97);
   }
   .chip.active {
-    background: var(--key);
+    background: var(--key-deep);
+    border-color: var(--key-deep);
     color: var(--on-key);
   }
   .chip.sub {
     font-size: 13px;
     font-weight: 500;
     background: var(--fill);
+    border-color: transparent;
+    box-shadow: none;
     color: var(--quiet);
   }
   .chip.sub.active {
     background: var(--accent-soft);
+    border-color: var(--accent-line);
     color: var(--accent-text);
     font-weight: 600;
   }
@@ -226,7 +258,7 @@
     white-space: nowrap;
   }
   .chip.active .chip-count {
-    opacity: 0.88;
+    opacity: 1;
   }
   @media (max-width: 359px) {
     .chip-row.grade-row .chip {
@@ -266,13 +298,14 @@
   }
   .book-card {
     background: var(--card);
-    border-radius: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
     padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 10px;
     box-shadow: var(--shadow);
-    transition: box-shadow 150ms ease-out, transform 150ms ease-out;
+    transition: box-shadow 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
     min-width: 0;
   }
   .book-card[hidden] {
@@ -287,10 +320,14 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .book-card:hover {
-      box-shadow: 0 4px 14px rgba(17, 18, 20, 0.08);
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 14px rgba(20, 20, 19, 0.07);
     }
-    .link-btn:hover {
-      filter: brightness(1.06);
+    .link-btn.kyobo:hover {
+      background: var(--key-hover);
+    }
+    .link-btn.yes24:hover {
+      background: var(--accent-line);
     }
   }
   .book-meta {
@@ -320,10 +357,11 @@
   }
   .book-title {
     margin: 0;
+    font-family: var(--serif);
     font-size: 17px;
     font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
+    line-height: 1.42;
+    letter-spacing: -0.02em;
     color: var(--text);
   }
   .book-author {
@@ -363,16 +401,18 @@
     opacity: 0.85;
   }
   .link-btn.kyobo {
-    background: var(--key);
+    background: var(--key-deep);
     color: var(--on-key);
   }
   .link-btn.yes24 {
     background: var(--accent-soft);
     color: var(--accent-text);
+    border: 1px solid var(--accent-line);
   }
   .empty {
     background: var(--card);
-    border-radius: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
     padding: 32px 20px;
     display: flex;
     flex-direction: column;
@@ -392,7 +432,7 @@
   .reset-btn {
     appearance: none;
     border: none;
-    background: var(--key);
+    background: var(--key-deep);
     color: var(--on-key);
     font-family: inherit;
     font-size: 14px;
@@ -420,14 +460,14 @@
     width: 46px;
     height: 46px;
     border-radius: 999px;
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border);
     background: var(--card);
     color: var(--text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(17, 18, 20, 0.14);
+    box-shadow: 0 4px 14px rgba(20, 20, 19, 0.10);
     z-index: 10;
   }
   .to-top[hidden] {
@@ -441,9 +481,9 @@
     height: 20px;
   }
 
-  /* ── 미니 북커버 (순수 CSS · 외부 이미지/웹폰트 0) ───────────────── */
+  /* ── 북커버 폴백 (순수 CSS · Claude 에디토리얼 톤 · 표지 이미지는 위 레이어) ── */
   :root {
-    --cover-shadow: 0 2px 5px rgba(17, 18, 20, 0.24), 0 1px 1px rgba(17, 18, 20, 0.14);
+    --cover-shadow: 0 1px 3px rgba(20, 20, 19, 0.20), 0 1px 1px rgba(20, 20, 19, 0.10);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -528,7 +568,7 @@
     z-index: 1;
     flex: 1 1 auto;
     min-height: 0;
-    font-family: Hahmlet, "Nanum Myeongjo", Batang, "AppleMyungjo", "Noto Serif KR", serif;
+    font-family: var(--serif);
     font-weight: 600;
     font-size: 9px;
     line-height: 1.3;
@@ -578,23 +618,23 @@
     z-index: 2;
     pointer-events: none;
   }
-  /* 주제별 감성 컬러 팔레트 — 책 ID 해시로 톤 변주 */
-  .book-cover.cat-lit.tone-0 { --cov-top: #92431F; --cov-bot: #733315; --cov-ink: #FFF6EC; }
-  .book-cover.cat-lit.tone-1 { --cov-top: #A03A25; --cov-bot: #7F2B1B; --cov-ink: #FFF3EE; }
-  .book-cover.cat-lit.tone-2 { --cov-top: #7C5915; --cov-bot: #63460F; --cov-ink: #FFF8E4; }
-  .book-cover.cat-lit.tone-3 { --cov-top: #F6D2B8; --cov-bot: #E6B694; --cov-ink: #45210F; }
-  .book-cover.cat-sci.tone-0 { --cov-top: #2A5A44; --cov-bot: #1E4232; --cov-ink: #F2F8F1; }
-  .book-cover.cat-sci.tone-1 { --cov-top: #486443; --cov-bot: #374D33; --cov-ink: #F7FAF0; }
-  .book-cover.cat-sci.tone-2 { --cov-top: #22635A; --cov-bot: #184A44; --cov-ink: #EDF9F5; }
-  .book-cover.cat-sci.tone-3 { --cov-top: #C3DEC9; --cov-bot: #A9CDB3; --cov-ink: #173221; }
-  .book-cover.cat-soc.tone-0 { --cov-top: #2C425C; --cov-bot: #202F44; --cov-ink: #F2F6FC; }
-  .book-cover.cat-soc.tone-1 { --cov-top: #3B5C7C; --cov-bot: #2E4760; --cov-ink: #F5F9FD; }
-  .book-cover.cat-soc.tone-2 { --cov-top: #226075; --cov-bot: #194A5B; --cov-ink: #EEF9FC; }
-  .book-cover.cat-soc.tone-3 { --cov-top: #C6D8E8; --cov-bot: #AEC5DA; --cov-ink: #16283C; }
-  .book-cover.cat-his.tone-0 { --cov-top: #7A2639; --cov-bot: #5C1B2A; --cov-ink: #FBF1EF; }
-  .book-cover.cat-his.tone-1 { --cov-top: #5A3060; --cov-bot: #432347; --cov-ink: #F9F1FA; }
-  .book-cover.cat-his.tone-2 { --cov-top: #6B4828; --cov-bot: #51351B; --cov-ink: #F9EFE2; }
-  .book-cover.cat-his.tone-3 { --cov-top: #58602B; --cov-bot: #434A1E; --cov-ink: #F7F6E0; }
+  /* Claude 에디토리얼 톤 — 문학: 웜 테라코타/클레이 로즈 · 과학: 뮤트 세이지 · 사회: 웜 슬레이트 · 역사: 앤틱 오커 */
+  .book-cover.cat-lit.tone-0 { --cov-top: #9E4A32; --cov-bot: #7C3825; --cov-ink: #FBF1EB; }
+  .book-cover.cat-lit.tone-1 { --cov-top: #C6613F; --cov-bot: #9E4A32; --cov-ink: #FFF6F0; }
+  .book-cover.cat-lit.tone-2 { --cov-top: #8F4A39; --cov-bot: #6E372A; --cov-ink: #F9EEE9; }
+  .book-cover.cat-lit.tone-3 { --cov-top: #E9C6B4; --cov-bot: #D5A68E; --cov-ink: #46200F; }
+  .book-cover.cat-sci.tone-0 { --cov-top: #3E5641; --cov-bot: #2E4131; --cov-ink: #F1F5EE; }
+  .book-cover.cat-sci.tone-1 { --cov-top: #5F7A61; --cov-bot: #476049; --cov-ink: #F6F8F1; }
+  .book-cover.cat-sci.tone-2 { --cov-top: #4B6350; --cov-bot: #384C3C; --cov-ink: #EEF4EC; }
+  .book-cover.cat-sci.tone-3 { --cov-top: #C9D5BF; --cov-bot: #B0C1A5; --cov-ink: #1F3322; }
+  .book-cover.cat-soc.tone-0 { --cov-top: #3B4A58; --cov-bot: #2B3742; --cov-ink: #F0F4F7; }
+  .book-cover.cat-soc.tone-1 { --cov-top: #5B6B7A; --cov-bot: #44525E; --cov-ink: #F3F6F8; }
+  .book-cover.cat-soc.tone-2 { --cov-top: #46545F; --cov-bot: #34404A; --cov-ink: #EDF2F5; }
+  .book-cover.cat-soc.tone-3 { --cov-top: #C5CDD3; --cov-bot: #A9B5BD; --cov-ink: #1B262E; }
+  .book-cover.cat-his.tone-0 { --cov-top: #8B6229; --cov-bot: #6C4B1E; --cov-ink: #FBF3E4; }
+  .book-cover.cat-his.tone-1 { --cov-top: #B3833E; --cov-bot: #8C6529; --cov-ink: #FFF8EA; }
+  .book-cover.cat-his.tone-2 { --cov-top: #7E6B2C; --cov-bot: #5F501F; --cov-ink: #FAF5E2; }
+  .book-cover.cat-his.tone-3 { --cov-top: #E3CDA3; --cov-bot: #CFB17B; --cov-ink: #3B2A10; }
 </style>
 </head>
 <body>
@@ -602,7 +642,7 @@
   <header class="hero">
     <h1 class="hero-title">교보·예스24 바로가기</h1>
     <p class="hero-sub">6~7세 · 초등 권장도서 400권을 교보문고·예스24에서 책 제목으로 바로 찾아보세요.</p>
-    <p class="notice">읽음 체크 기록은 피클 미니앱 ‘책장 채우기’에 저장돼요.</p>
+    <p class="notice">읽음 체크 기록은 피클 미니앱 ‘우리 아이 독서노트’에 저장돼요.</p>
   </header>
 
   <div class="controls">
