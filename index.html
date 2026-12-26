@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1B4D3E" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta name="description" content="6~7세·초등 권장도서 400권을 교보문고·예스24에서 제목으로 바로 찾아보는 페이지">
-<title>책장 채우기 · 400권 교보·예스24 바로가기</title>
+<title>책장 채우기 · 교보·예스24 바로가기</title>
 <style>
   :root {
     --ground: #F6F7F9;
@@ -187,6 +187,54 @@
     background: var(--accent-soft);
     color: var(--accent-text);
     font-weight: 600;
+  }
+  /* 연령별 필터 — 390px에서도 가로 스크롤 없이 5개가 한눈에 들어오도록 5칸 그리드 */
+  .chip-row.grade-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-width: 560px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .chip-row.grade-row .chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 52px;
+    padding: 6px 2px;
+    border-radius: 16px;
+    font-size: 12.5px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .chip-label {
+    display: block;
+    white-space: nowrap;
+  }
+  .chip-count {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0;
+    opacity: 0.72;
+    white-space: nowrap;
+  }
+  .chip.active .chip-count {
+    opacity: 0.88;
+  }
+  @media (max-width: 359px) {
+    .chip-row.grade-row .chip {
+      font-size: 11px;
+    }
+    .chip-count {
+      font-size: 10px;
+    }
   }
   .list-head {
     display: flex;
@@ -552,7 +600,7 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <h1 class="hero-title">400권 교보·예스24 바로가기</h1>
+    <h1 class="hero-title">교보·예스24 바로가기</h1>
     <p class="hero-sub">6~7세 · 초등 권장도서 400권을 교보문고·예스24에서 책 제목으로 바로 찾아보세요.</p>
     <p class="notice">읽음 체크 기록은 피클 미니앱 ‘책장 채우기’에 저장돼요.</p>
   </header>
@@ -562,12 +610,12 @@
       <label class="sr-only" for="searchInput">도서 검색</label>
       <input type="search" class="search-input" id="searchInput" placeholder="제목·저자·출판사 검색" autocomplete="off" enterkeyhint="search">
     </div>
-    <div class="chip-row" role="group" aria-label="연령 선택">
-        <button type="button" class="chip active" data-grade-btn="all" aria-pressed="true">전체(400)</button>
-        <button type="button" class="chip" data-grade-btn="kinder" aria-pressed="false">6~7세(100)</button>
-        <button type="button" class="chip" data-grade-btn="low" aria-pressed="false">초등 1~2(100)</button>
-        <button type="button" class="chip" data-grade-btn="mid" aria-pressed="false">초등 3~4(100)</button>
-        <button type="button" class="chip" data-grade-btn="high" aria-pressed="false">초등 5~6(100)</button>
+    <div class="chip-row grade-row" role="group" aria-label="연령 선택">
+        <button type="button" class="chip active" data-grade-btn="all" aria-pressed="true"><span class="chip-label">전체</span> <span class="chip-count">400권</span></button>
+        <button type="button" class="chip" data-grade-btn="kinder" aria-pressed="false"><span class="chip-label">6~7세</span> <span class="chip-count">100권</span></button>
+        <button type="button" class="chip" data-grade-btn="low" aria-pressed="false"><span class="chip-label">초등 1~2</span> <span class="chip-count">100권</span></button>
+        <button type="button" class="chip" data-grade-btn="mid" aria-pressed="false"><span class="chip-label">초등 3~4</span> <span class="chip-count">100권</span></button>
+        <button type="button" class="chip" data-grade-btn="high" aria-pressed="false"><span class="chip-label">초등 5~6</span> <span class="chip-count">100권</span></button>
     </div>
     <div class="chip-row" role="group" aria-label="주제 필터">
         <button type="button" class="chip sub active" data-cat-btn="all" aria-pressed="true">전체</button>
